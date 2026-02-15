@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Valorant Performance Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#020617;
+    color:#e2e8f0;
+  }
+  header{
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    padding:20px;
+    text-align:center;
+    color:white;
+  }
+  h1{margin:0;font-size:28px}
+  .container{padding:20px;max-width:1000px;margin:auto}
+  .card{
+    background:#0f172a;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:16px;
+    box-shadow:0 0 0 1px #1e293b;
+  }
+  h2{color:#22c55e;margin-top:0}
+  ul{line-height:1.6}
+  code{
+    background:#020617;
+    padding:4px 6px;
+    border-radius:6px;
+    color:#38bdf8;
+  }
+  footer{
+    text-align:center;
+    padding:20px;
+    color:#64748b;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ultimate Valorant Performance Optimization Guide</h1>
+  <p>Max FPS • Lower Input Lag • Smoother Gameplay</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>1️⃣ BIOS Tweaks</h2>
+<ul>
+<li>Enable Advanced BIOS</li>
+<li>Undervolt CPU (-50mV to -70mV)</li>
+<li>Enable Resizable BAR</li>
+<li>Disable CFG Lock & Overclocking Lock</li>
+<li>Disable VT-x & VT-d</li>
+<li>Optional: Disable deep C-States</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>2️⃣ Disable VBS (Major FPS Boost)</h2>
+
+<p><b>Registry:</b></p>
+<code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</code>
+<ul>
+<li>EnableVirtualizationBasedSecurity = 0</li>
+<li>RequirePlatformSecurityFeatures = 0</li>
+</ul>
+
+<code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity</code>
+<ul>
+<li>Enabled = 0</li>
+</ul>
+
+<code>HKLM\SYSTEM\CurrentControlSet\Control\Lsa</code>
+<ul>
+<li>LsaCfgFlags = 0</li>
+</ul>
+
+<p><b>CMD (Admin)</b></p>
+<code>bcdedit /set hypervisorlaunchtype off</code>
+</div>
+
+<div class="card">
+<h2>3️⃣ Scheduler Registry Tweaks</h2>
+<code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile</code>
+<ul>
+<li>SystemResponsiveness = 0</li>
+</ul>
+
+<code>SystemProfile\Tasks\Games</code>
+<ul>
+<li>GPU Priority = 8</li>
+<li>Priority = 6</li>
+<li>Scheduling Category = High</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>4️⃣ Disable Background Services</h2>
+<ul>
+<li>Nahimic Service</li>
+<li>SysMain</li>
+<li>Telemetry Service</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>5️⃣ Network Latency Tweaks</h2>
+<code>HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{Adapter}</code>
+<ul>
+<li>TcpAckFrequency = 1</li>
+<li>TCPNoDelay = 1</li>
+<li>TcpDelAckTicks = 0</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>6️⃣ Mouse Input Tweaks</h2>
+<code>HKCU\Control Panel\Mouse</code>
+<ul>
+<li>MouseSpeed = 0</li>
+<li>MouseThreshold1 = 0</li>
+<li>MouseThreshold2 = 0</li>
+</ul>
+<p>Also disable Enhance Pointer Precision and use 1000Hz polling.</p>
+</div>
+
+<div class="card">
+<h2>7️⃣ NVIDIA Settings</h2>
+<ul>
+<li>Low Latency Mode → Ultra</li>
+<li>Power Management → Prefer Maximum Performance</li>
+<li>Texture Filtering → High Performance</li>
+<li>NVIDIA Reflex → On + Boost (in-game)</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>8️⃣ Valorant In-Game Settings</h2>
+<ul>
+<li>Multithreaded Rendering → ON</li>
+<li>All Graphics → LOW</li>
+<li>VSync → OFF</li>
+<li>Raw Input Buffer → ON</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>9️⃣ Cooling Optimization</h2>
+<ul>
+<li>Use Cooler Boost / Max fan</li>
+<li>Repaste if temps are high (PTM7950 recommended)</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📊 Expected Results</h2>
+<ul>
+<li>10–30% FPS improvement</li>
+<li>Higher 1% lows</li>
+<li>Lower input lag</li>
+<li>Smoother fights</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+Guide compiled for competitive Valorant optimization
+</footer>
+
+</body>
+</html>
